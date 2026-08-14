@@ -6,8 +6,9 @@ import { completionScore } from "@resume/schema";
 import { getTemplate, templates } from "@/components/templates";
 import { exportPdf } from "@/lib/exportPdf";
 import { BasicsForm, WorkForm, EducationForm, SkillsForm, ProjectsForm } from "./forms";
+import AiPanel from "./AiPanel";
 
-type TabId = "basics" | "work" | "education" | "skills" | "projects";
+type TabId = "basics" | "work" | "education" | "skills" | "projects" | "ai";
 
 const tabs: Array<{ id: TabId; label: string }> = [
   { id: "basics", label: "基本信息" },
@@ -15,6 +16,7 @@ const tabs: Array<{ id: TabId; label: string }> = [
   { id: "education", label: "教育经历" },
   { id: "skills", label: "专业技能" },
   { id: "projects", label: "项目经历" },
+  { id: "ai", label: "✨ AI 助手" },
 ];
 
 export default function EditorPage() {
@@ -117,6 +119,7 @@ export default function EditorPage() {
             {activeTab === "education" && <EducationForm />}
             {activeTab === "skills" && <SkillsForm />}
             {activeTab === "projects" && <ProjectsForm />}
+            {activeTab === "ai" && <AiPanel />}
           </div>
         </aside>
 
