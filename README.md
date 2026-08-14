@@ -12,7 +12,7 @@ AI 驱动的**中英双语**简历生成网站：通过表单 / 粘贴旧简历 
 | 🖥️ 3 套模板 | 现代简约 / 经典商务 / 侧栏风格 |
 | 📊 ATS 自检 | 本地规则引擎（无需 LLM）：完整性 / 格式 / 量化 / 动词开头 / 一页纸 |
 | 📄 导出 | PDF（浏览器打印，中文字体系统渲染）、JSON（数据迁移） |
-| 🔌 LLM 可插拔 | DeepSeek（默认）/ OpenAI / 通义 / 本地 Ollama / Mock |
+| 🔌 LLM 可插拔 | DeepSeek（默认）/ Kimi / 智谱 GLM / Claude / OpenAI / 通义 / 自定义端点 / 本地 Ollama / Mock |
 | 🔒 隐私优先 | 数据仅存 localStorage，Key 仅存本地浏览器 |
 
 ## 🛠️ 技术栈
@@ -47,7 +47,11 @@ pnpm test           # Vitest 单元测试（32 个用例）
 在页面 **✨ AI 助手 → AI 设置** 中选择服务商并填入 API Key（Key 仅保存在本地浏览器）：
 
 - **DeepSeek**（推荐）：中文能力强、价格低 → https://platform.deepseek.com
+- **Kimi（Moonshot）**：长文本能力强 → https://platform.moonshot.cn
+- **智谱 GLM**：`glm-4-flash` 有免费额度 → https://open.bigmodel.cn
+- **Claude（Anthropic）**：英文表达地道 → https://console.anthropic.com
 - OpenAI / 通义千问：填写对应 Key
+- **自定义端点**：任何 OpenAI 兼容接口（OpenRouter / 硅基流动 / 千帆 / vLLM…），填 Base URL + 模型名
 - 本地 Ollama：无需 Key，需本地启动 `ollama serve`
 - **Mock 模式**：不调 API，使用演示数据体验全流程（默认）
 

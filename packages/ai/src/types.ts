@@ -1,7 +1,7 @@
 /**
  * LLM 抽象层 —— 可插拔 Provider
  *
- * 统一 chat 接口，Provider 可切换：DeepSeek / OpenAI / 通义 / Mock。
+ * 统一 chat 接口，Provider 可切换：DeepSeek / OpenAI / 通义 / Kimi / 智谱 / Claude / 自定义端点 / Mock。
  * 所有管道只依赖该接口，不关心具体厂商。
  */
 

@@ -1,5 +1,5 @@
 /**
- * OpenAI 兼容 Provider —— 覆盖 DeepSeek / OpenAI / 通义千问 / Moonshot 等
+ * OpenAI 兼容 Provider —— 覆盖 DeepSeek / OpenAI / 通义千问 / Kimi / 智谱 等
  * 这些厂商均实现 OpenAI 的 /chat/completions 接口。
  */
 
@@ -24,6 +24,9 @@ export function createOpenAiCompatibleProvider(config: OpenAiCompatibleConfig): 
   return {
     name: config.name,
     async chat(messages: ChatMessage[], options: ChatOptions = {}): Promise<string> {
+      if (!baseUrl) {
+        throw new Error(`[${config.name}] 缺少 API 地址（baseUrl）`);
+      }
       if (!config.apiKey) {
         throw new Error(`[${config.name}] 缺少 API Key`);
       }
@@ -101,4 +104,34 @@ export const ollamaProvider = (config: ProviderConfig) =>
     defaultBaseUrl: "http://localhost:11434/v1",
     defaultModel: "qwen2.5:7b",
     supportsJsonMode: false,
+  });
+
+/** Kimi（Moonshot AI，月之暗面） */
+export const moonshotProvider = (config: ProviderConfig) =>
+  createOpenAiCompatibleProvider({
+    ...config,
+    name: "kimi",
+    defaultBaseUrl: "https://api.moonshot.cn/v1",
+    defaultModel: "moonshot-v1-8k",
+  });
+
+/** 智谱 GLM（glm-4-flash 有免费额度） */
+export const zhipuProvider = (config: ProviderConfig) =>
+  createOpenAiCompatibleProvider({
+    ...config,
+    name: "zhipu",
+    defaultBaseUrl: "https://open.bigmodel.cn/api/paas/v4",
+    defaultModel: "glm-4-flash",
+  });
+
+/**
+ * 自定义 OpenAI 兼容端点 —— 覆盖 OpenRouter / 硅基流动 / 千帆 / vLLM 等
+ * 必须提供 baseUrl（前端自定义配置时必填）
+ */
+export const customProvider = (config: ProviderConfig) =>
+  createOpenAiCompatibleProvider({
+    ...config,
+    name: "custom",
+    defaultBaseUrl: config.baseUrl || "",
+    defaultModel: config.model || "",
   });

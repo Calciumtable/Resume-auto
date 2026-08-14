@@ -17,6 +17,7 @@ function readConfig(): AiClientConfig {
       provider: state.provider || "auto",
       apiKey: state.apiKey || "",
       model: state.model || "",
+      baseUrl: state.baseUrl || "",
     };
   } catch {
     return {};
