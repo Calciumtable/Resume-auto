@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+.pnpm-cache
+.pnpm-store
+md
+README.md
+*.log
+Dockerfile
+docker-compose.yml

@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    container_name: resume-auto
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      # AI 配置可在 compose 中注入（服务端默认配置，前端仍可覆盖）
+      # - DEEPSEEK_API_KEY=sk-xxx
+    restart: unless-stopped
