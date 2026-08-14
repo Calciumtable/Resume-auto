@@ -7,15 +7,15 @@ import { pickText } from "@resume/schema";
 export function Field({ label, children, hint }: { label: string; children: ReactNode; hint?: string }) {
   return (
     <label className="block">
-      <span className="block text-xs font-medium text-slate-600 mb-1">{label}</span>
+      <span className="mb-1 block text-xs font-medium text-slate-500">{label}</span>
       {children}
-      {hint && <span className="block text-[11px] text-slate-400 mt-0.5">{hint}</span>}
+      {hint && <span className="mt-1 block text-[11px] leading-relaxed text-slate-400">{hint}</span>}
     </label>
   );
 }
 
 const inputCls =
-  "w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500";
+  "w-full rounded-lg border border-slate-200 bg-slate-50/50 px-2.5 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 transition-all hover:border-slate-300 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100";
 
 export function TextInput({
   value,
@@ -115,14 +115,17 @@ export function Card({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-3 space-y-2 relative">
+    <div className="relative space-y-2.5 rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm transition-shadow hover:shadow">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold text-slate-500">{title}</span>
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+          <span className="h-3 w-1 rounded-full bg-indigo-400" />
+          {title}
+        </span>
         {onRemove && (
           <button
             type="button"
             onClick={onRemove}
-            className="text-[11px] text-red-500 hover:text-red-700 hover:underline"
+            className="rounded-md px-1.5 py-0.5 text-[11px] text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600"
           >
             删除
           </button>
@@ -138,7 +141,7 @@ export function AddButton({ onClick, label }: { onClick: () => void; label: stri
     <button
       type="button"
       onClick={onClick}
-      className="w-full rounded-md border border-dashed border-slate-300 py-1.5 text-xs text-slate-500 hover:border-slate-500 hover:text-slate-700 transition-colors"
+      className="w-full rounded-xl border border-dashed border-slate-300 py-2.5 text-xs font-medium text-slate-400 transition-all hover:border-indigo-400 hover:bg-indigo-50/50 hover:text-indigo-600"
     >
       + {label}
     </button>
