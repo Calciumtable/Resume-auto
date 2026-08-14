@@ -5,8 +5,11 @@ import { useResumeStore } from "@/store/resumeStore";
 import { completionScore } from "@resume/schema";
 import { getTemplate, templates } from "@/components/templates";
 import { exportPdf } from "@/lib/exportPdf";
+import { exportJson } from "@/lib/exportJson";
+import { sampleResume } from "@/lib/sample";
 import { BasicsForm, WorkForm, EducationForm, SkillsForm, ProjectsForm } from "./forms";
 import AiPanel from "./AiPanel";
+import AtsBar from "@/components/ats/AtsBar";
 
 type TabId = "basics" | "work" | "education" | "skills" | "projects" | "ai";
 
@@ -24,6 +27,7 @@ export default function EditorPage() {
   const setTemplate = useResumeStore((s) => s.setTemplate);
   const setLanguage = useResumeStore((s) => s.setLanguage);
   const resetResume = useResumeStore((s) => s.resetResume);
+  const importResume = useResumeStore((s) => s.importResume);
   const [activeTab, setActiveTab] = useState<TabId>("basics");
 
   const lang = resume.meta.language;
@@ -86,6 +90,22 @@ export default function EditorPage() {
           </button>
 
           <button
+            onClick={() => {
+              if (confirm("加载示例简历将覆盖当前数据，确定？")) importResume(sampleResume());
+            }}
+            className="rounded-md border border-slate-300 px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-100"
+          >
+            示例
+          </button>
+
+          <button
+            onClick={() => exportJson(resume)}
+            className="rounded-md border border-slate-300 px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-100"
+          >
+            导出 JSON
+          </button>
+
+          <button
             onClick={() => exportPdf(`${resume.basics.name || "resume"}-resume.pdf`)}
             className="rounded-md bg-slate-800 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-slate-700"
           >
@@ -124,7 +144,8 @@ export default function EditorPage() {
         </aside>
 
         {/* 右侧实时预览 */}
-        <main className="flex-1 overflow-auto bg-slate-100 p-6 flex justify-center items-start">
+        <main className="flex-1 overflow-auto bg-slate-100 p-6 flex flex-col items-center gap-3">
+          <AtsBar resume={resume} />
           <div className="print-area">
             <Template resume={resume} />
           </div>

@@ -13,6 +13,9 @@ importers:
       '@resume/ai':
         specifier: workspace:*
         version: link:../../packages/ai
+      '@resume/ats':
+        specifier: workspace:*
+        version: link:../../packages/ats
       '@resume/schema':
         specifier: workspace:*
         version: link:../../packages/schema
@@ -68,6 +71,16 @@ importers:
       zod:
         specifier: ^3.23.8
         version: 3.25.76
+    devDependencies:
+      typescript:
+        specifier: ^5.5.4
+        version: 5.9.3
+
+  packages/ats:
+    dependencies:
+      '@resume/schema':
+        specifier: workspace:*
+        version: link:../schema
     devDependencies:
       typescript:
         specifier: ^5.5.4

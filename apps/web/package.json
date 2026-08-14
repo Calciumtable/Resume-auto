@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@resume/ai": "workspace:*",
+    "@resume/ats": "workspace:*",
     "@resume/schema": "workspace:*",
     "next": "^15.3.0",
     "react": "^19.0.0",
