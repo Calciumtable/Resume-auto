@@ -92,9 +92,6 @@ docker compose up -d --build
 - [x] Phase 3：打磨（ATS 自检、第 3 模板、JSON 导出、示例）
 - [ ] Phase 4：上线（Docker 部署 ✅、流式输出、用户系统、云存储）
 
-## 📄 文档
-
-开发方案与进度记录见 [md/开发方案.md](md/开发方案.md)。
 
 ## ⚠️ 已知说明
 
